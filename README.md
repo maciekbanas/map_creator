@@ -10,6 +10,11 @@ install.packages(c("shiny", "jsonlite", "base64enc"))
 shiny::runApp()
 ```
 
+Run that command from the project root. The JavaScript and CSS are embedded in
+the page by `app.R`, so the editor also works when launched with
+`shiny::runApp("app.R")`; it does not depend on browser requests to `/editor.js`
+or `/editor.css`.
+
 Upload one or more ready-made 32 × 32 PNG files (larger files are scaled to a
 tile). Drag a tile from the palette onto an empty grid cell, or select it and
 click or drag over the canvas. Right-click or select **Erase** to remove cells.

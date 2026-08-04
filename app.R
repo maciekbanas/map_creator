@@ -3,8 +3,12 @@ library(jsonlite)
 
 ui <- fluidPage(
   tags$head(
-    tags$link(rel = "stylesheet", href = "editor.css"),
-    tags$script(src = "editor.js", defer = NA)
+    # Embed the editor assets in the generated page. This works both for a
+    # normal app directory and when app.R itself is passed to runApp(), where
+    # Shiny does not always expose the sibling www directory as static files.
+    includeCSS(file.path("www", "editor.css")),
+    includeScript(file.path("www", "editor.js")),
+    tags$link(rel = "icon", href = "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22><text y=%22.9em%22 font-size=%2290%22>🗺️</text></svg>")
   ),
   div(
     class = "app-shell",
