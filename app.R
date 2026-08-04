@@ -1,8 +1,6 @@
 library(shiny)
 library(jsonlite)
 
-tile_size <- 32L
-
 ui <- fluidPage(
   tags$head(
     tags$link(rel = "stylesheet", href = "editor.css"),
@@ -34,17 +32,11 @@ ui <- fluidPage(
           class = "panel grow",
           div(class = "panel-heading", tags$h2("Terrain tiles"),
               tags$span(class = "hint", "32 × 32 px")),
-          tags$p(class = "muted", "Upload PNG tiles or make a simple solid-colour tile."),
+          tags$p(class = "muted", "Upload ready-made PNG tiles, then drag one onto the map."),
           fileInput("tile_files", NULL, accept = "image/png", multiple = TRUE,
                     buttonLabel = "Choose PNG tiles", placeholder = "No files selected"),
-          div(class = "tile-maker",
-              textInput("tile_name", "Tile name", "grass"),
-              div(class = "colour-row",
-                  tags$label(`for` = "tile_colour", "Colour"),
-                  tags$input(id = "tile_colour", type = "color", value = "#68a357")),
-              actionButton("create_tile", "Create colour tile", class = "btn-secondary")),
           tags$div(id = "tile-palette", class = "tile-palette",
-                   tags$p(class = "empty-state", "Add a tile to start painting."))
+                   tags$p(class = "empty-state", "Upload PNG tiles to begin."))
         ),
         tags$section(
           class = "panel export-panel",
@@ -78,13 +70,6 @@ server <- function(input, output, session) {
   observeEvent(input$resize_map, {
     session$sendCustomMessage("resize-map", list(
       width = as.integer(input$map_width), height = as.integer(input$map_height)
-    ))
-  })
-
-  observeEvent(input$create_tile, {
-    session$sendCustomMessage("create-tile", list(
-      name = if (nzchar(trimws(input$tile_name))) trimws(input$tile_name) else "tile",
-      colour = input$tile_colour
     ))
   })
 

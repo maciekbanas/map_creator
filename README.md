@@ -10,9 +10,9 @@ install.packages(c("shiny", "jsonlite", "base64enc"))
 shiny::runApp()
 ```
 
-Upload one or more 32 × 32 PNG files (larger files are scaled to a tile), or
-create simple colour tiles in the app. Select a tile and click or drag over the
-canvas. Right-click or select **Erase** to remove cells.
+Upload one or more ready-made 32 × 32 PNG files (larger files are scaled to a
+tile). Drag a tile from the palette onto an empty grid cell, or select it and
+click or drag over the canvas. Right-click or select **Erase** to remove cells.
 
 ## JSON format
 
