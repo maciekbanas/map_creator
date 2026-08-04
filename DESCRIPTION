@@ -1,0 +1,18 @@
+Package: mapcreator
+Title: A Shiny Tile Map Editor for Shinyphaser
+Version: 0.0.0.9000
+Authors@R: person(
+    given = "Map Creator",
+    family = "Contributors",
+    role = c("aut", "cre"),
+    email = "noreply@example.com"
+  )
+Description: Provides an interactive Shiny application for arranging uploaded
+    PNG terrain tiles on a 32 by 32 pixel grid and exporting the result as a
+    Tiled-style JSON map for use with shinyphaser and Phaser.
+License: GPL (>= 3)
+Encoding: UTF-8
+Imports:
+    base64enc,
+    jsonlite,
+    shiny
